@@ -1,6 +1,35 @@
+import { Button, Form, Input, message } from "antd";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useLocation, useNavigate } from "react-router-dom";
+import { loginUser } from "../../store/authSlice.js";
 import "./login.scss";
-import { Button, Checkbox, Form, Input } from "antd";
+
 const Login = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const token = useSelector((state) => state.auth.token);
+  const status = useSelector((state) => state.auth.status);
+
+  useEffect(() => {
+    if (token) {
+      const from = location.state?.from?.pathname || "/";
+      navigate(from, { replace: true });
+    }
+  }, [token, navigate, location.state]);
+
+  const onFinish = async (values) => {
+    try {
+      await dispatch(loginUser(values)).unwrap();
+      const from = location.state?.from?.pathname || "/";
+      navigate(from, { replace: true });
+      message.success("登录成功");
+    } catch (err) {
+      message.error(typeof err === "string" ? err : "登录失败");
+    }
+  };
+
   return (
     <div className="loginContainer">
       <img src="src\assets\login-head.png" alt="" className="login-head" />
@@ -12,19 +41,24 @@ const Login = () => {
           <div>其他扫码方式：微信</div>
         </div>
         <div className="loginRight">
-          <Form>
+          <Form layout="vertical" onFinish={onFinish} requiredMark={false}>
             <Form.Item
               name="phone"
+              label="手机号"
               rules={[{ required: true, message: "请输入手机号" }]}
             >
-              <Input placeholder="手机号" />
+              <Input placeholder="手机号" autoComplete="username" />
             </Form.Item>
 
             <Form.Item
               name="password"
+              label="密码"
               rules={[{ required: true, message: "请输入密码" }]}
             >
-              <Input.Password placeholder="密码" />
+              <Input.Password
+                placeholder="密码"
+                autoComplete="current-password"
+              />
             </Form.Item>
 
             <Form.Item label={null}>
@@ -32,6 +66,7 @@ const Login = () => {
                 type="primary"
                 htmlType="submit"
                 style={{ width: "100%" }}
+                loading={status === "loading"}
               >
                 登录
               </Button>
@@ -55,4 +90,5 @@ const Login = () => {
     </div>
   );
 };
+
 export default Login;

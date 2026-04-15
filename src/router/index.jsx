@@ -1,9 +1,25 @@
-import { createBrowserRouter } from "react-router-dom";
-import Login from "../pages/Login/login";
+import { createBrowserRouter, Navigate } from "react-router-dom";
+import Home from "../pages/Home/Home.jsx";
+import Login from "../pages/Login/login.jsx";
+import ProtectedRoute from "./ProtectedRoute.jsx";
+
 const router = createBrowserRouter([
   {
     path: "/login",
-    element: <Login></Login>,
+    element: <Login />,
+  },
+  {
+    path: "/",
+    element: (
+      <ProtectedRoute>
+        <Home />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: "*",
+    element: <Navigate to="/" replace />,
   },
 ]);
+
 export default router;
