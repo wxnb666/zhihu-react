@@ -1,6 +1,10 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout.jsx";
 import Home from "../pages/Home/Home.jsx";
+import Following from "../pages/Following/Following.jsx";
+import Hot from "../pages/Hot/Hot.jsx";
+import Column from "../pages/Column/Column.jsx";
+import Circle from "../pages/Circle/Circle.jsx";
 import Login from "../pages/Login/login.jsx";
 import ProtectedRoute from "./ProtectedRoute.jsx";
 
@@ -20,6 +24,22 @@ const router = createBrowserRouter([
       {
         index: true,
         element: <Home />,
+      },
+      {
+        path: "following",
+        element: <Following />,
+      },
+      {
+        path: "hot",
+        element: <Hot />,
+      },
+      {
+        path: "column",
+        element: <Column />,
+      },
+      {
+        path: "circle",
+        element: <Circle />,
       },
     ],
   },

@@ -1,3 +1,3 @@
 export default function Home() {
-  return <div className="homeContainer">1</div>;
+  return <div className="page-shell" />;
 }

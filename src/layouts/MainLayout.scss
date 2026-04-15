@@ -39,13 +39,25 @@
 }
 
 .main-layout__nav-item {
+  position: relative;
   font-size: 15px;
   color: #8590a6;
-  cursor: default;
+  cursor: pointer;
   text-decoration: none;
   padding: 14px 0 13px;
   border-bottom: 2px solid transparent;
   white-space: nowrap;
+  transition:
+    color 0.18s ease,
+    border-bottom-color 0.18s ease;
+
+  &:hover {
+    color: #3d4a5c;
+  }
+
+  &:active {
+    color: #121212;
+  }
 
   &.active,
   &[aria-current="page"] {
@@ -53,16 +65,31 @@
     font-weight: 500;
     border-bottom-color: #1772f6;
   }
+
+  &.active:hover,
+  &[aria-current="page"]:hover {
+    color: #121212;
+  }
+}
+
+.main-layout__nav-item--badge {
+  padding-right: 28px;
 }
 
 .main-layout__badge {
-  margin-left: 4px;
+  position: absolute;
+  top: 6px;
+  right: 0;
   font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
   color: #fff;
-  background: #f56;
-  padding: 0 4px;
-  border-radius: 2px;
-  vertical-align: super;
+  background: #14b8a6;
+  padding: 1px 5px 2px;
+  border-radius: 3px;
+  pointer-events: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
 .main-layout__search {
@@ -155,4 +182,8 @@
   max-width: 1180px;
   margin: 0 auto;
   padding: 16px 20px 40px;
+}
+
+.main-layout__content .page-shell {
+  min-height: 240px;
 }

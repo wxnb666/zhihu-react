@@ -8,15 +8,27 @@ export default function MainLayout() {
           <div className="main-layout__brand">知乎</div>
 
           <nav className="main-layout__nav">
-            <span className="main-layout__nav-item">关注</span>
+            <NavLink to="/following" className="main-layout__nav-item">
+              关注
+            </NavLink>
             <NavLink to="/" end className="main-layout__nav-item">
               推荐
             </NavLink>
-            <span className="main-layout__nav-item">热榜</span>
-            <span className="main-layout__nav-item">专栏</span>
-            <span className="main-layout__nav-item">
-              圈子<span className="main-layout__badge">New</span>
-            </span>
+            <NavLink to="/hot" className="main-layout__nav-item">
+              热榜
+            </NavLink>
+            <NavLink to="/column" className="main-layout__nav-item">
+              专栏
+            </NavLink>
+            <NavLink
+              to="/circle"
+              className="main-layout__nav-item main-layout__nav-item--badge"
+            >
+              圈子
+              <span className="main-layout__badge" aria-hidden>
+                New
+              </span>
+            </NavLink>
             <span className="main-layout__nav-item">付费咨询</span>
             <span className="main-layout__nav-item">知学堂</span>
           </nav>
