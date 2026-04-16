@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   fetchHotSearch,
   fetchRecommendFeed,
@@ -33,7 +34,8 @@ function formatFeedItem(raw) {
       (pickFeedField(raw, "author_id", "authorId") != null
         ? `用户 ${pickFeedField(raw, "author_id", "authorId")}`
         : "匿名用户"),
-    authorAvatar: author.avatar ?? pickFeedField(raw, "author_avatar", "authorAvatar"),
+    authorAvatar:
+      author.avatar ?? pickFeedField(raw, "author_avatar", "authorAvatar"),
     agreeCount: num(pickFeedField(raw, "agree_count", "agreeCount")),
     commentCount: num(pickFeedField(raw, "comment_count", "commentCount")),
     favoriteCount: num(pickFeedField(raw, "favorite_count", "favoriteCount")),
@@ -222,18 +224,40 @@ export default function Home() {
                     </span>
                   )}
                 </div>
-                <h2 className="home-feed__title">{item.title}</h2>
+                <h2 className="home-feed__title-wrap">
+                  {item.type === "article" ? (
+                    <Link
+                      to={`/article/${item.id}`}
+                      className="home-feed__title home-feed__title--link"
+                    >
+                      {item.title}
+                    </Link>
+                  ) : (
+                    <span className="home-feed__title">{item.title}</span>
+                  )}
+                </h2>
                 {item.excerpt ? (
                   <p className="home-feed__excerpt">
                     {item.excerpt}
-                    <button type="button" className="home-feed__readmore">
-                      阅读全文
-                    </button>
+                    {item.type === "article" ? (
+                      <Link
+                        to={`/article/${item.id}`}
+                        className="home-feed__readmore"
+                      >
+                        阅读全文
+                      </Link>
+                    ) : (
+                      <span className="home-feed__readmore home-feed__readmore--static">
+                        阅读全文
+                      </span>
+                    )}
                   </p>
                 ) : null}
                 <div className="home-feed__actions">
                   <button type="button" className="home-feed__agree">
-                    <span className="home-feed__agree-main">▲ 赞同 {item.agreeCount}</span>
+                    <span className="home-feed__agree-main">
+                      ▲ 赞同 {item.agreeCount}
+                    </span>
                     <span className="home-feed__agree-split" aria-hidden>
                       |
                     </span>
@@ -278,47 +302,79 @@ export default function Home() {
       </div>
 
       <aside className="home-page__aside">
-        <section className="home-creator card">
-          <div className="home-creator__title">创作中心</div>
-          <p className="home-creator__desc">开启你的第一篇内容，与知友分享见解。</p>
-          <button type="button" className="home-creator__btn">
-            开始创作
-          </button>
-        </section>
-
-        <section className="home-hot card">
-          <div className="home-hot__head">
-            <span className="home-hot__title">大家都在搜</span>
-            <button
-              type="button"
-              className="home-hot__refresh"
-              onClick={loadHot}
-              disabled={hotLoading}
-            >
-              换一换
+        <div className="home-page__aside-top">
+          <section className="home-creator card">
+            <div className="home-creator__title">创作中心</div>
+            <p className="home-creator__desc">
+              开启你的第一篇内容，与知友分享见解。
+            </p>
+            <button type="button" className="home-creator__btn">
+              开始创作
             </button>
-          </div>
-          {hotError ? (
-            <div className="home-hot__status home-hot__status--error">{hotError}</div>
-          ) : null}
-          {hotLoading && !hotList.length ? (
-            <div className="home-hot__status">加载中…</div>
-          ) : (
-            <ol className="home-hot__list">
-              {hotList.map((row, index) => (
-                <li key={row.id ?? `${row.keyword}-${index}`} className="home-hot__row">
-                  <span className="home-hot__keyword">{row.keyword}</span>
-                  <span className="home-hot__heat">{row.heatText}</span>
-                  {row.tag ? (
-                    <span className="home-hot__tag" data-tag={row.tag}>
-                      {row.tag}
-                    </span>
-                  ) : null}
-                </li>
-              ))}
-            </ol>
-          )}
-        </section>
+          </section>
+
+          <section className="home-hot card">
+            <div className="home-hot__head">
+              <span className="home-hot__title">大家都在搜</span>
+              <button
+                type="button"
+                className="home-hot__refresh"
+                onClick={loadHot}
+                disabled={hotLoading}
+              >
+                换一换
+              </button>
+            </div>
+            {hotError ? (
+              <div className="home-hot__status home-hot__status--error">
+                {hotError}
+              </div>
+            ) : null}
+            {hotLoading && !hotList.length ? (
+              <div className="home-hot__status">加载中…</div>
+            ) : (
+              <ol className="home-hot__list">
+                {hotList.map((row, index) => (
+                  <li
+                    key={row.id ?? `${row.keyword}-${index}`}
+                    className="home-hot__row"
+                  >
+                    <span className="home-hot__keyword">{row.keyword}</span>
+                    <span className="home-hot__heat">{row.heatText}</span>
+                    {row.tag ? (
+                      <span className="home-hot__tag" data-tag={row.tag}>
+                        {row.tag}
+                      </span>
+                    ) : null}
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+        </div>
+
+        <div className="home-page__aside-grow" aria-hidden />
+
+        <footer className="home-page__rail card" role="contentinfo">
+          <nav className="home-page__rail-links" aria-label="站点信息">
+            <span className="home-page__rail-link">帮助中心</span>
+            <span className="home-page__rail-dot">·</span>
+            <span className="home-page__rail-link">举报中心</span>
+            <span className="home-page__rail-dot">·</span>
+            <span className="home-page__rail-link">关于知乎</span>
+            <span className="home-page__rail-dot">·</span>
+            <span className="home-page__rail-link">知乎协议</span>
+          </nav>
+          <p className="home-page__rail-meta">
+            京ICP证110745号 · 京ICP备13052560号-1 · 京公网安备 11010802020088 号
+            · 互联网新闻信息服务许可证：11220250001 · 京网文[2025]0422-132 号 ·
+            药品医疗器械网络信息服务备案（京）网药械信息备字（2022）第00334号 ·
+            广播电视节目制作经营许可证:（京）字第06591号 ·
+            互联网宗教信息服务许可证：京（2022）0000078 · 服务热线：400-919-0001
+            · Investor Relations · © 2026 知乎 北京智者天下科技有限公司版权所有
+            · 违法和不良信息举报：010-82716601 · 举报邮箱：jubao@zhihu.com
+          </p>
+        </footer>
       </aside>
     </div>
   );
